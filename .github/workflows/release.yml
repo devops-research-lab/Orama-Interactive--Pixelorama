@@ -22,7 +22,7 @@ jobs:
 
         '
     - name: Checkout 🛎️
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         submodules: true
     - name: Setup 💻
@@ -92,7 +92,7 @@ jobs:
       image: docker://barichello/godot-ci:4.3
     steps:
     - name: Checkout 🛎️
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         submodules: true
     - name: Setup 💻
@@ -171,7 +171,7 @@ jobs:
     runs-on: macos-latest
     steps:
     - name: Checkout 🛎️
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         submodules: true
     - name: Setup environment 🔧
@@ -253,7 +253,7 @@ jobs:
       image: docker://barichello/godot-ci:4.3
     steps:
     - name: Checkout 🛎️
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         submodules: true
     - name: Setup 💻
