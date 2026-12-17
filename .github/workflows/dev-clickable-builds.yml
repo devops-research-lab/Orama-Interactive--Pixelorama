@@ -1,12 +1,7 @@
-name: "dev-clickable-builds"
-on:
-  push:
-    branches: [ master ]
-
+name: dev-clickable-builds
 env:
   GODOT_VERSION: 3.5
   EXPORT_NAME: Pixelorama
-
 jobs:
   build_pck:
     name: Create Pixelorama pack data
@@ -14,21 +9,22 @@ jobs:
     container:
       image: docker://barichello/godot-ci:3.5
     steps:
-      - name: Clone source
-        uses: actions/checkout@v4
-        with:
-          submodules: true
-      - name: Linux Build 🔧
-        run: godot -v --export-pack "Clickable (Package Only)" ./Misc/Clickable/Pixelorama.pck
-      - name: Copy Pixelorama data files
-        run: |
-          cp -R ./pixelorama_data ./Misc/Clickable
-      - name: Upload data files for click package
-        uses: actions/upload-artifact@v4
-        with:
-          name: pixelorama_click_data
-          path: Misc/Clickable/
-          retention-days: 14
+    - name: Clone source
+      uses: actions/checkout@v4
+      with:
+        submodules: true
+    - name: Linux Build 🔧
+      run: godot -v --export-pack "Clickable (Package Only)" ./Misc/Clickable/Pixelorama.pck
+    - name: Copy Pixelorama data files
+      run: 'cp -R ./pixelorama_data ./Misc/Clickable
+
+        '
+    - name: Upload data files for click package
+      uses: actions/upload-artifact@v4
+      with:
+        name: pixelorama_click_data
+        path: Misc/Clickable/
+        retention-days: 14
   build_click:
     name: Create click package
     needs: build_pck
@@ -36,34 +32,47 @@ jobs:
     strategy:
       matrix:
         architectures:
-          - armhf
-          - arm64
+        - armhf
+        - arm64
     steps:
-      - name: Clone source
-        uses: actions/checkout@v4
-      - name: Install clickable dependencies
-        run: |
-          sudo add-apt-repository ppa:bhdouglass/clickable
-          sudo apt update
-          sudo apt install -y containerd docker.io runc clickable
-          sudo systemctl unmask docker.service
-          sudo systemctl start docker.service
-      - name: Remove existing click folder
-        run: rm -r ./Misc/Clickable
-      - name: Download click data
-        uses: actions/download-artifact@v4
-        with:
-          name: pixelorama_click_data
-          path: ./Misc/Clickable
-      - name: Run Clickable
-        run: |
-          cd Misc/Clickable
-          chmod +x build-ubports.sh
-          clickable build
-        env:
-          CLICKABLE_ARCH: ${{ matrix.architectures }}
-      - name: Upload click package artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: pixelorama_click_packages
-          path: Misc/Clickable/build/**.click
+    - name: Clone source
+      uses: actions/checkout@v4
+    - name: Install clickable dependencies
+      run: 'sudo add-apt-repository ppa:bhdouglass/clickable
+
+        sudo apt update
+
+        sudo apt install -y containerd docker.io runc clickable
+
+        sudo systemctl unmask docker.service
+
+        sudo systemctl start docker.service
+
+        '
+    - name: Remove existing click folder
+      run: rm -r ./Misc/Clickable
+    - name: Download click data
+      uses: actions/download-artifact@v4
+      with:
+        name: pixelorama_click_data
+        path: ./Misc/Clickable
+    - name: Run Clickable
+      run: 'cd Misc/Clickable
+
+        chmod +x build-ubports.sh
+
+        clickable build
+
+        '
+      env:
+        CLICKABLE_ARCH: ${{ matrix.architectures }}
+    - name: Upload click package artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: pixelorama_click_packages
+        path: Misc/Clickable/build/**.click
+'on':
+  push:
+    branches:
+    - master
+  workflow_dispatch: null
