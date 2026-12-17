@@ -44,7 +44,7 @@ jobs:
 
         '
     - name: Upload Artifact 🚀
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: ${{env.EXPORT_NAME}}-Windows-64bit
         path: ./build/${{env.EXPORT_NAME}}-Windows-64bit/
@@ -97,13 +97,13 @@ jobs:
 
         '
     - name: Upload Linux x86_64 Artifact 🚀
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: ${{env.EXPORT_NAME}}-Linux-64bit
         path: ./build/${{env.EXPORT_NAME}}-Linux-64bit.tar.gz
         retention-days: 14
     - name: Upload Linux ARM64 Artifact 🚀
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: ${{env.EXPORT_NAME}}-Linux-ARM64
         path: ./build/${{env.EXPORT_NAME}}-Linux-ARM64.tar.gz
@@ -172,7 +172,7 @@ jobs:
     - name: Create DMG archive 🔧
       run: hdiutil create -srcfolder ./build/mac -fs HFS+ -volname ${EXPORT_NAME} ./build/mac/${EXPORT_NAME}.dmg
     - name: Upload Artifact 🚀
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: ${{env.EXPORT_NAME}}-Mac
         path: ./build/mac/${{env.EXPORT_NAME}}.dmg
