@@ -20,7 +20,7 @@ jobs:
 
         '
     - name: Upload data files for click package
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: pixelorama_click_data
         path: Misc/Clickable/
@@ -67,7 +67,7 @@ jobs:
       env:
         CLICKABLE_ARCH: ${{ matrix.architectures }}
     - name: Upload click package artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: pixelorama_click_packages
         path: Misc/Clickable/build/**.click
